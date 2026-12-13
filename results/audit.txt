@@ -1,0 +1,50 @@
+{
+  "peak": 0.9888153672218323,
+  "matches": [
+    {
+      "test": "NEU-DET/validation/images/inclusion/inclusion_241.jpg",
+      "other": "NEU-DET/train/images/pitted_surface/pitted_surface_35.jpg",
+      "score": 0.9806111454963684
+    },
+    {
+      "test": "NEU-DET/validation/images/inclusion/inclusion_246.jpg",
+      "other": "NEU-DET/train/images/inclusion/inclusion_227.jpg",
+      "score": 0.9814913272857666
+    },
+    {
+      "test": "NEU-DET/validation/images/inclusion/inclusion_252.jpg",
+      "other": "NEU-DET/train/images/inclusion/inclusion_227.jpg",
+      "score": 0.9888153672218323
+    },
+    {
+      "test": "NEU-DET/validation/images/inclusion/inclusion_253.jpg",
+      "other": "NEU-DET/train/images/inclusion/inclusion_231.jpg",
+      "score": 0.984461784362793
+    },
+    {
+      "test": "NEU-DET/validation/images/pitted_surface/pitted_surface_252.jpg",
+      "other": "NEU-DET/train/images/pitted_surface/pitted_surface_35.jpg",
+      "score": 0.982090950012207
+    },
+    {
+      "test": "NEU-DET/validation/images/pitted_surface/pitted_surface_257.jpg",
+      "other": "NEU-DET/train/images/pitted_surface/pitted_surface_35.jpg",
+      "score": 0.9872925281524658
+    },
+    {
+      "test": "NEU-DET/validation/images/pitted_surface/pitted_surface_285.jpg",
+      "other": "NEU-DET/train/images/pitted_surface/pitted_surface_107.jpg",
+      "score": 0.9881904721260071
+    },
+    {
+      "test": "NEU-DET/validation/images/pitted_surface/pitted_surface_298.jpg",
+      "other": "NEU-DET/train/images/pitted_surface/pitted_surface_153.jpg",
+      "score": 0.9814280271530151
+    },
+    {
+      "test": "NEU-DET/validation/images/pitted_surface/pitted_surface_299.jpg",
+      "other": "NEU-DET/train/images/pitted_surface/pitted_surface_194.jpg",
+      "score": 0.988312840461731
+    }
+  ]
+}

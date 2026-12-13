@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>DefectVision • Yüzey laboratuvarı</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <strong><i>⌖</i> DefectVision　<em>2.0</em></strong>
+    <nav>
+      <button class="active" id="inspect">İnceleme</button
+      ><button id="bench">Model karşılaştırması</button>
+      <button id="daily">Günlük</button>
+    </nav>
+    <button id="language">EN</button>
+    <small>● &nbsp; YEREL · CPU</small>
+  </header>
+  <main>
+    <div class="line">
+      <div>
+        <label>NEU-DET　/　SICAK HADDELENMİŞ ÇELİK</label>
+        <h1 id="title">Yüzey incelemesi</h1>
+      </div>
+      <button id="print">PDF / Yazdır ↗</button>
+    </div>
+    <section id="studio">
+      <div class="line controls">
+        <button class="primary" id="load">＋ Görüntü seç</button
+        ><input
+          id="file"
+          type="file"
+          multiple
+          hidden
+          accept=".png,.jpg,.jpeg,.bmp,.webp"
+        /><button id="download">Test örneklerini indir ↓</button
+        ><select hidden id="sample"></select
+        ><button id="camera">◉ Kamera</button
+        ><button id="ref">Sağlam referanslar</button
+        ><input
+          type="file"
+          multiple
+          hidden
+          id="refFiles"
+          accept="image/*"
+        /><button disabled id="csv">CSV indir ↓</button>
+      </div>
+      <div id="refInfo" hidden></div>
+      <button hidden id="forget">Referansları sil</button>
+      <article id="live" hidden>
+        <video id="video" autoplay muted playsinline></video
+        ><button id="snap">Kareyi analiz et</button>
+        <button id="auto">3 sn aralıkla</button>
+        <button id="stop">Kapat</button>
+      </article>
+      <div id="status" role="status">
+        Bir yüzey görüntüsü seçin veya NEU-DET örneklerini kaynağından indirin.
+      </div>
+      <div class="layout">
+        <article>
+          <div class="line">
+            <h3>Görüntü analizi</h3>
+            <code id="resolution">96 × 96 px</code>
+          </div>
+          <div class="images">
+            <figure>
+              <figcaption>01　 KUSUR KUTULARI</figcaption>
+              <div class="frame">
+                <svg id="marks" viewBox="0 0 448 448"></svg
+                ><img id="base" hidden alt="Ön işlenmiş yüzey" /><span
+                  id="empty"
+                  >Görseli buraya sürükleyin</span
+                >
+              </div>
+            </figure>
+            <figure>
+              <figcaption>02　 GRAD-CAM</figcaption>
+              <div class="frame">
+                <img hidden id="cam" alt="Sınıf aktivasyon haritası" /><span
+                  id="empty2"
+                  >Aktivasyon haritası</span
+                >
+              </div>
+            </figure>
+          </div>
+          <div id="boxList"></div>
+          <button hidden id="truth"></button>
+          <p hidden id="truthLabel"></p>
+          <p>
+            Sıcak renkler, seçilen sınıfın skoruna pozitif katkı veren bölgeleri
+            gösterir. Harita kusurun kesin sınırlarını vermez.
+          </p>
+        </article>
+        <article>
+          <label>TEXTURENET　/　6 SINIF</label>
+          <h2 id="result">Analiz bekleniyor</h2>
+          <div id="scores"></div>
+          <div id="against"></div>
+          <div id="deviation"></div>
+          <p id="warning">Skorlar kalibre edilmemiş softmax değerleridir.</p>
+        </article>
+      </div>
+      <article>
+        <div class="line">
+          <h3>Oturum kayıtları</h3>
+          <button id="clear">Temizle</button>
+        </div>
+        <div id="log"></div>
+      </article>
+    </section>
+    <section id="metrics" hidden>
+      <article id="detMetrics"></article>
+      <div class="cards" id="stats"></div>
+      <div class="layout">
+        <article>
+          <h3>Test performansı</h3>
+          <p>Bir satır seçerek ilgili hata matrisini inceleyin.</p>
+          <div id="models"></div>
+        </article>
+        <article>
+          <h3>Hata matrisi</h3>
+          <p>Satır gerçek sınıfı, sütun tahmini gösterir.</p>
+          <div id="matrix"></div>
+        </article>
+      </div>
+      <article>
+        <h3>TextureNet · doğrulama doğruluğu</h3>
+        <div id="curve"></div>
+        <p id="epoch"></p>
+      </article>
+    </section>
+    <section hidden id="archive">
+      <div class="line">
+        <input type="date" id="date" /><button id="eraseDay">Günü sil</button>
+      </div>
+      <p>
+        Bu tarayıcıda yalnızca sayılar saklanır. Her analiz bir kayıt oluşturur.
+      </p>
+      <div class="cards" id="totals"></div>
+      <article>
+        <h3>Sınıf dağılımı</h3>
+        <div id="distribution"></div>
+      </article>
+    </section>
+    <footer>
+      ARAŞTIRMA DEMOSU　 /　 Eğitim setinde sağlam yüzey sınıfı yoktur. Sistem
+      her girdiyi altı kusurdan biriyle eşleştirir. Üretim hattında kabul veya
+      ret kararı vermek için kullanılmamalıdır.
+    </footer>
+  </main>
+  <script src="extras.js"></script>
+  <script src="app.js"></script>
+</html>
