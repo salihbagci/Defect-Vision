@@ -134,4 +134,9 @@ def reference(name: str):
         raise HTTPException(404)
 
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "scope": "six-class defect inspection prototype"}
+
+
 app.mount("/", StaticFiles(directory=ROOT / "static", html=True))
