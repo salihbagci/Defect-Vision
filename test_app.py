@@ -93,3 +93,13 @@ class SecondVersion(TestCase):
         a = torch.tensor([0.0, 0.0, 1.0, 1.0])
         self.assertAlmostEqual(grid.iou(a, a).item(), 1)
         self.assertEqual(grid.iou(a, a + 1).item(), 0)
+
+
+class HealthTests(TestCase):
+    def test_health(self):
+        self.assertEqual(client.get("/health").json()["status"], "ok")
+
+    def test_small_image(self):
+        buf = io.BytesIO()
+        Image.new("L", (16, 16)).save(buf, "PNG")
+        self.assertEqual(client.post("/api/analyze", files={"file": ("small.png", buf.getvalue())}).status_code, 422)
