@@ -66,3 +66,6 @@ All ten TextureNet errors occurred on inclusion images. Eight were predicted as 
 ### Box detection on the same 360 images
 
 Checkpoint selected by validation F1 at epoch 32 of 40. Greedy one-to-one matching with the same class and IoU ≥ 0.50 yielded **306 matched boxes** across 622 predictions and 854 annotations. Precision 49.20%, recall 35.83%, F1 41.46%. The detector misses many defects. These are fixed-threshold metrics, separate from image accuracy.
+
+## API reliability
+`GET /health` reports API liveness after model initialization. Tests cover invalid and undersized images, upload size, prediction shape, checkpoint repeatability and historical evaluation consistency. A healthy endpoint does not certify inspection accuracy. Existing model weights and benchmark reports are unchanged.
